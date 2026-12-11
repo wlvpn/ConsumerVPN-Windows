@@ -653,4 +653,49 @@
   <data name="ExpandCollapse" xml:space="preserve">
     <value>Развернуть или свернуть</value>
   </data>
+  <data name="UsePqc" xml:space="preserve">
+    <value>Использовать постквантовую криптографию (PQC)</value>
+  </data>
+  <data name="UsePqcDescription" xml:space="preserve">
+    <value>Применяет квантово-устойчивый обмен ключами ML-KEM-1024 поверх WireGuard.</value>
+  </data>
+  <data name="DisconnectOnPqcFailure" xml:space="preserve">
+    <value>Отключаться при сбое обмена ключами PQC</value>
+  </data>
+  <data name="DisconnectOnPqcFailureDescription" xml:space="preserve">
+    <value>Если обмен ключами PQC завершился сбоем после установления туннеля WireGuard, соединение будет разорвано, а не оставлено без PQC.</value>
+  </data>
+  <data name="PqcFailedTitle" xml:space="preserve">
+    <value>Постквантовая защита недоступна</value>
+  </data>
+  <data name="PqcFailedText" xml:space="preserve">
+    <value>Постквантовый обмен ключами не удался, поэтому это соединение не защищено постквантовой криптографией. Отключитесь и подключитесь снова, чтобы повторить попытку.</value>
+  </data>
+  <data name="Dco" xml:space="preserve">
+    <value>DCO</value>
+  </data>
+  <data name="DcoDescription" xml:space="preserve">
+    <value>Включите DCO для повышения скорости и снижения нагрузки на процессор — идеально для потокового видео и игр.</value>
+  </data>
+  <data name="DcoNotInstalledText" xml:space="preserve">
+    <value>Драйвер DCO не установлен на этом компьютере.
+Для подключения OpenVPN с DCO необходимо установить драйвер DCO.
+
+Установить его сейчас?</value>
+  </data>
+  <data name="DcoNotInstalledTitle" xml:space="preserve">
+    <value>Драйвер DCO не установлен</value>
+  </data>
+  <data name="DcoInstaller" xml:space="preserve">
+    <value>Установщик драйвера DCO</value>
+  </data>
+  <data name="DcoDriverSuccess" xml:space="preserve">
+    <value>Драйвер DCO успешно установлен.</value>
+  </data>
+  <data name="DcoDriverRebootRequired" xml:space="preserve">
+    <value>Для завершения установки драйвера DCO требуется перезагрузка.</value>
+  </data>
+  <data name="DcoDriverFail" xml:space="preserve">
+    <value>Не удалось установить драйвер DCO.</value>
+  </data>
 </root>

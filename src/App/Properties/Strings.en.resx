@@ -676,4 +676,49 @@ The new version is {1} (You currently have version {2})</value>
   <data name="ExpandCollapse" xml:space="preserve">
     <value>Expand or collapse</value>
   </data>
+  <data name="UsePqc" xml:space="preserve">
+    <value>Use Post-Quantum Cryptography (PQC)</value>
+  </data>
+  <data name="UsePqcDescription" xml:space="preserve">
+    <value>Applies ML-KEM-1024 quantum-safe key exchange on top of WireGuard.</value>
+  </data>
+  <data name="DisconnectOnPqcFailure" xml:space="preserve">
+    <value>Disconnect if PQC key exchange fails</value>
+  </data>
+  <data name="DisconnectOnPqcFailureDescription" xml:space="preserve">
+    <value>If the PQC key exchange fails after the WireGuard tunnel is otherwise connected, tear the connection down instead of leaving it up without PQC.</value>
+  </data>
+  <data name="Dco" xml:space="preserve">
+    <value>DCO</value>
+  </data>
+  <data name="DcoDescription" xml:space="preserve">
+    <value>Enable DCO for faster speeds and lower CPU usage, ideal for activities like streaming or gaming.</value>
+  </data>
+  <data name="DcoNotInstalledText" xml:space="preserve">
+    <value>The DCO driver has not been installed on this computer.
+The DCO driver must be installed for OpenVPN to connect with DCO.
+
+Would you like to install it now?</value>
+  </data>
+  <data name="DcoNotInstalledTitle" xml:space="preserve">
+    <value>DCO Driver is Not Installed</value>
+  </data>
+  <data name="DcoInstaller" xml:space="preserve">
+    <value>DCO Driver Installer</value>
+  </data>
+  <data name="DcoDriverSuccess" xml:space="preserve">
+    <value>DCO driver was successfully installed.</value>
+  </data>
+  <data name="DcoDriverRebootRequired" xml:space="preserve">
+    <value>A reboot is required to finish DCO driver installation.</value>
+  </data>
+  <data name="DcoDriverFail" xml:space="preserve">
+    <value>Failed to install DCO driver.</value>
+  </data>
+  <data name="PqcFailedTitle" xml:space="preserve">
+    <value>Post-Quantum Protection Unavailable</value>
+  </data>
+  <data name="PqcFailedText" xml:space="preserve">
+    <value>The post-quantum key exchange failed, so this connection is not protected by post-quantum cryptography. Disconnect and connect again to retry.</value>
+  </data>
 </root>

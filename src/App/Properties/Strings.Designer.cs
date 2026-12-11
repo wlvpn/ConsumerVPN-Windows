@@ -655,6 +655,132 @@ namespace WLVPN.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Use Post-Quantum Cryptography (PQC)
+        /// </summary>
+        internal static string UsePqc {
+            get {
+                return ResourceManager.GetString("UsePqc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Applies ML-KEM-1024 quantum-safe key exchange on top of WireGuard.
+        /// </summary>
+        internal static string UsePqcDescription {
+            get {
+                return ResourceManager.GetString("UsePqcDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disconnect if PQC key exchange fails
+        /// </summary>
+        internal static string DisconnectOnPqcFailure {
+            get {
+                return ResourceManager.GetString("DisconnectOnPqcFailure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If the PQC key exchange fails after the WireGuard tunnel is otherwise connected, tear the connection down instead of leaving it up without PQC.
+        /// </summary>
+        internal static string DisconnectOnPqcFailureDescription {
+            get {
+                return ResourceManager.GetString("DisconnectOnPqcFailureDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DCO
+        /// </summary>
+        internal static string Dco {
+            get {
+                return ResourceManager.GetString("Dco", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable DCO for faster speeds and lower CPU usage, ideal for activities like streaming or gaming.
+        /// </summary>
+        internal static string DcoDescription {
+            get {
+                return ResourceManager.GetString("DcoDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The DCO driver has not been installed on this computer.
+        /// </summary>
+        internal static string DcoNotInstalledText {
+            get {
+                return ResourceManager.GetString("DcoNotInstalledText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DCO Driver is Not Installed
+        /// </summary>
+        internal static string DcoNotInstalledTitle {
+            get {
+                return ResourceManager.GetString("DcoNotInstalledTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DCO Driver Installer
+        /// </summary>
+        internal static string DcoInstaller {
+            get {
+                return ResourceManager.GetString("DcoInstaller", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DCO driver was successfully installed.
+        /// </summary>
+        internal static string DcoDriverSuccess {
+            get {
+                return ResourceManager.GetString("DcoDriverSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A reboot is required to finish DCO driver installation.
+        /// </summary>
+        internal static string DcoDriverRebootRequired {
+            get {
+                return ResourceManager.GetString("DcoDriverRebootRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to install DCO driver.
+        /// </summary>
+        internal static string DcoDriverFail {
+            get {
+                return ResourceManager.GetString("DcoDriverFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Post-Quantum Protection Unavailable
+        /// </summary>
+        internal static string PqcFailedTitle {
+            get {
+                return ResourceManager.GetString("PqcFailedTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The post-quantum key exchange failed, so this connection is not protected by post-quantum cryptography. Disconnect and connect again to retry.
+        /// </summary>
+        internal static string PqcFailedText {
+            get {
+                return ResourceManager.GetString("PqcFailedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enable Shortcuts.
         /// </summary>
         internal static string EnableShortCut {

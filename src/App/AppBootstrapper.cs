@@ -35,6 +35,12 @@ namespace WLVPN
     public class AppBootstrapper : BootstrapperBase
     {
         private ISDK _sdk;
+
+        /// <summary>
+        /// Gets the WireGuard configuration the SDK was built with. The SDK keeps this same object and reads it
+        /// when a PQC key exchange fails, so a change made here applies immediately.
+        /// </summary>
+        internal static VpnSDK.DTO.WireguardConfiguration WireguardConfig { get; private set; }
         public static readonly Container ContainerInstance = new Container();
         public static readonly string AssemblyName = Assembly.GetExecutingAssembly().GetName().Name;
 
@@ -215,8 +221,12 @@ namespace WLVPN
                             .SetAutomaticRefreshTokenHandling(true)
                             .SetOpenVpnConfiguration(new VpnSDK.DTO.OpenVpnConfiguration() 
                             {
-                                PreferredTapAdapter = VpnSDK.Private.OpenVpn.Enums.OpenVpnTapAdapter.TapWLVPN,
                                 TapDeviceFriendlyName = Properties.Settings.Default.TapDeviceDescription 
+                            })
+                            .SetWireguardConfiguration(WireguardConfig = new VpnSDK.DTO.WireguardConfiguration()
+                            {
+                                ConnectionName = Resource.Get<string>("ApplicationName"),
+                                DisconnectOnPqcFailure = Properties.Settings.Default.DisconnectOnPqcFailure
                             })
                             .SetServerListCache(TimeSpan.FromDays(1))
                             .Create(), Lifestyle.Singleton);

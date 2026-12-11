@@ -6,6 +6,7 @@ using VpnSDK.Common.Settings;
 using VpnSDK.Interfaces;
 using WLVPN.Interfaces;
 using WLVPN.Properties;
+using WLVPN.Utils;
 
 namespace WLVPN.ViewModels
 {
@@ -29,7 +30,13 @@ namespace WLVPN.ViewModels
             try
             {
                 ValidationError = string.Empty;
-                var domain = new SplitTunnelDomain(DomainName);
+                if (!DomainUtility.IsValidDomain(DomainName, out var domainName))
+                {
+                    ValidationError = Strings.AddDomainValidationError;
+                    return;
+                }
+
+                var domain = new SplitTunnelDomain(domainName);
                 if (Domains.Any(d => d.DomainName.Equals(domain.DomainName, StringComparison.OrdinalIgnoreCase)))
                 {
                     ValidationError = Strings.AddDomainAlreadyExistsError;

@@ -203,7 +203,6 @@ namespace WLVPN.ViewModels
             set
             {
                 Properties.Settings.Default.ConnectionProtocol = value;
-                NotifyOfPropertyChange(nameof(IsCipherEnabled));
                 Properties.Settings.Default.Save();
             }
         }
@@ -228,33 +227,9 @@ namespace WLVPN.ViewModels
         public List<OpenVpnCipherType> CipherComboBox => Enum.GetValues(typeof(OpenVpnCipherType)).Cast<OpenVpnCipherType>().ToList();
 
         /// <summary>
-        /// Gets or sets the Cipher used for the OpenVPN protocol   128 or 256
+        /// Gets the cipher used for the OpenVPN protocol. Shown only: the SDK uses AES-256-GCM for every OpenVPN mode.
         /// </summary>
-        public OpenVpnCipherType Cipher
-        {
-            get => Properties.Settings.Default.CipherType;
-            set
-            {
-                Properties.Settings.Default.CipherType = value;
-                Properties.Settings.Default.Save();
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the Cipher Combo Box is enabled
-        /// The Cipher must be set to 128 when Scramble is enabled and we do not let the user change it.
-        /// </summary>
-        public bool IsCipherEnabled
-        {
-            get
-            {
-                if (ConnectionProtocol == NetworkConnectionType.OpenVPN && OpenVpnScramble == false)
-                {
-                    return true;
-                }
-                return false;
-            }
-        }
+        public OpenVpnCipherType Cipher => OpenVpnCipherType.AES_256_GCM;
 
         /// <summary>
         /// Gets or sets a value indicating whether the application should enable Scramble
@@ -266,16 +241,39 @@ namespace WLVPN.ViewModels
             set
             {
                 _openVpnScramble = value;
-                if (value)
+                if (value && Properties.Settings.Default.OpenVpnDCO)
                 {
-                    Cipher = OpenVpnCipherType.AES_128_CBC;
+                    // Scramble and DCO cannot be combined.
+                    Properties.Settings.Default.OpenVpnDCO = false;
+                    NotifyOfPropertyChange(nameof(OpenVpnDCO));
                 }
-                else
-                {
-                    Cipher = OpenVpnCipherType.AES_256_CBC;
-                }
-                NotifyOfPropertyChange(nameof(IsCipherEnabled));
+
                 Properties.Settings.Default.Scramble = value;
+                Properties.Settings.Default.Save();
+            }
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether this Windows version supports OpenVPN Data Channel Offload (DCO).
+        /// </summary>
+        public bool IsDcoSupported => SDKExtensions.IsDcoSupported;
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the application should enable OpenVPN Data Channel Offload (DCO).
+        /// </summary>
+        public bool OpenVpnDCO
+        {
+            get => Properties.Settings.Default.OpenVpnDCO;
+            set
+            {
+                if (value && OpenVpnScramble)
+                {
+                    // Scramble and DCO cannot be combined.
+                    OpenVpnScramble = false;
+                    NotifyOfPropertyChange(nameof(OpenVpnScramble));
+                }
+
+                Properties.Settings.Default.OpenVpnDCO = value;
                 Properties.Settings.Default.Save();
             }
         }
@@ -429,6 +427,39 @@ namespace WLVPN.ViewModels
             {
                 Properties.Settings.Default.DnsMonitoring = value;
                 Properties.Settings.Default.Save();
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether post-quantum cryptography (PQC) key exchange is applied on top of WireGuard.
+        /// </summary>
+        public bool UsePQC
+        {
+            get => Properties.Settings.Default.UsePQC;
+
+            set
+            {
+                Properties.Settings.Default.UsePQC = value;
+                Properties.Settings.Default.Save();
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the connection is torn down when the PQC key exchange fails.
+        /// Applied to the live SDK configuration straight away.
+        /// </summary>
+        public bool DisconnectOnPqcFailure
+        {
+            get => Properties.Settings.Default.DisconnectOnPqcFailure;
+
+            set
+            {
+                Properties.Settings.Default.DisconnectOnPqcFailure = value;
+                Properties.Settings.Default.Save();
+                if (AppBootstrapper.WireguardConfig != null)
+                {
+                    AppBootstrapper.WireguardConfig.DisconnectOnPqcFailure = value;
+                }
             }
         }
 

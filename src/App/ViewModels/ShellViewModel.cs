@@ -39,7 +39,8 @@ namespace WLVPN.ViewModels
             SDK.AuthenticationStatusChanged += OnAuthenticationStatusChanged;
             SDK.VpnConnectionStatusChanged += OnVpnConnectionStatusChanged;
             SDK.VpnConnectionStatusChanged += ReconnectOnVpnConnectionStatusChanged;
-            SDK.TapDeviceInstallationStatusChanged += OnTapDeviceInstallationStatusChanged;
+            SDK.TapDeviceInstallationStatusChanged += OnDriverInstallationStatusChanged;
+            SDK.DcoDeviceInstallationStatusChanged += OnDriverInstallationStatusChanged;
             Dialog = dialogManager;
             BusyManager = busyManager;
         }
@@ -95,7 +96,7 @@ namespace WLVPN.ViewModels
 
 
 
-        private void OnTapDeviceInstallationStatusChanged(ISDK sender, OperationStatus status)
+        private void OnDriverInstallationStatusChanged(ISDK sender, OperationStatus status)
         {
             if (status == OperationStatus.InProgress)
             {
@@ -153,6 +154,13 @@ namespace WLVPN.ViewModels
                 }
                 BusyManager.Dismiss();
                 _reconnectAttempts = 0;
+
+                // With "Disconnect if PQC fails" off the SDK keeps the tunnel up after a failed PQC key exchange, so tell the user.
+                if (sender.ActiveConnectionInformation?.QuantumEncryptionStatus == OperationStatus.Failed)
+                {
+                    Log.Warning("Connected without post-quantum protection: the PQC key exchange failed.");
+                    Dialog.ShowMessageBox(Properties.Strings.PqcFailedText, Properties.Strings.PqcFailedTitle);
+                }
             }
             else
             {

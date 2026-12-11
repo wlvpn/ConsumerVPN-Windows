@@ -111,6 +111,34 @@
                            IsEnabled="{Binding ElementName=WireGuardBtn, Path=IsChecked}"
                            Text="{lex:Loc WireGuardDescription}"
                            TextWrapping="Wrap" />
+
+                <StackPanel IsEnabled="{Binding ElementName=WireGuardBtn, Path=IsChecked}"
+                            Visibility="{Binding ElementName=WireGuardBtn, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Visible}">
+
+                    <cc:ToggleSwitch x:Name="UsePqcToggle"
+                                     Margin="0,0,0,0"
+                                     CheckedText="{lex:Loc On}"
+                                     Content="{lex:Loc UsePqc}"
+                                     IsChecked="{Binding UsePQC}"
+                                     UncheckedText="{lex:Loc Off}" />
+
+                    <TextBlock Margin="0,5,10,0"
+                               FontSize="14"
+                               Text="{lex:Loc UsePqcDescription}"
+                               TextWrapping="Wrap" />
+
+                    <cc:ToggleSwitch Margin="0,10,0,0"
+                                     CheckedText="{lex:Loc On}"
+                                     Content="{lex:Loc DisconnectOnPqcFailure}"
+                                     IsChecked="{Binding DisconnectOnPqcFailure}"
+                                     IsEnabled="{Binding ElementName=UsePqcToggle, Path=IsChecked}"
+                                     UncheckedText="{lex:Loc Off}" />
+
+                    <TextBlock Margin="0,5,10,0"
+                               FontSize="14"
+                               Text="{lex:Loc DisconnectOnPqcFailureDescription}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
             </StackPanel>
             <StackPanel Margin="0,10,0,0">
                 <RadioButton Name="OpenVPNProtocolBtn"
@@ -150,9 +178,23 @@
                                Text="{lex:Loc ScrambleDescription}"
                                TextWrapping="Wrap" />
 
+                    <cc:ToggleSwitch Margin="0,10,0,0"
+                                     CheckedText="{lex:Loc On}"
+                                     Content="{lex:Loc Dco}"
+                                     IsChecked="{Binding OpenVpnDCO}"
+                                     IsEnabled="{Binding ElementName=OpenVPNProtocolBtn, Path=IsChecked}"
+                                     UncheckedText="{lex:Loc Off}"
+                                     Visibility="{Binding IsDcoSupported, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                    <TextBlock Margin="0,5,10,0"
+                               FontSize="14"
+                               Text="{lex:Loc DcoDescription}"
+                               TextWrapping="Wrap"
+                               Visibility="{Binding IsDcoSupported, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
                     <TextBlock Padding="0,10,0,0"
                                FontSize="14"
-                               IsEnabled="{Binding IsCipherEnabled}"
+                               IsEnabled="False"
                                Text="Cipher Level"
                                TextWrapping="Wrap" />
                     <ComboBox x:Name="CipherComboBox"
@@ -161,11 +203,11 @@
                               Margin="0,10,0,0"
                               HorizontalAlignment="Left"
                               IsEditable="False"
-                              IsEnabled="{Binding IsCipherEnabled}"
+                              IsEnabled="False"
                               IsReadOnly="True"
                               IsTabStop="True"
                               ItemsSource="{Binding CipherComboBox}"
-                              SelectedValue="{Binding Path=Cipher}">
+                              SelectedValue="{Binding Path=Cipher, Mode=OneWay}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}" />

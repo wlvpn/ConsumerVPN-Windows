@@ -669,4 +669,49 @@
   <data name="ExpandCollapse" xml:space="preserve">
     <value>Expandir o contraer</value>
   </data>
+  <data name="UsePqc" xml:space="preserve">
+    <value>Usar criptografía poscuántica (PQC)</value>
+  </data>
+  <data name="UsePqcDescription" xml:space="preserve">
+    <value>Aplica el intercambio de claves resistente a la computación cuántica ML-KEM-1024 sobre WireGuard.</value>
+  </data>
+  <data name="DisconnectOnPqcFailure" xml:space="preserve">
+    <value>Desconectar si falla el intercambio de claves PQC</value>
+  </data>
+  <data name="DisconnectOnPqcFailureDescription" xml:space="preserve">
+    <value>Si el intercambio de claves PQC falla una vez establecido el túnel WireGuard, se cierra la conexión en lugar de mantenerla sin PQC.</value>
+  </data>
+  <data name="PqcFailedTitle" xml:space="preserve">
+    <value>Protección poscuántica no disponible</value>
+  </data>
+  <data name="PqcFailedText" xml:space="preserve">
+    <value>Falló el intercambio de claves poscuántico, por lo que esta conexión no está protegida con criptografía poscuántica. Desconéctese y vuelva a conectarse para reintentarlo.</value>
+  </data>
+  <data name="Dco" xml:space="preserve">
+    <value>DCO</value>
+  </data>
+  <data name="DcoDescription" xml:space="preserve">
+    <value>Active DCO para obtener mayor velocidad y menor uso de CPU, ideal para actividades como streaming o juegos.</value>
+  </data>
+  <data name="DcoNotInstalledText" xml:space="preserve">
+    <value>El controlador DCO no está instalado en este equipo.
+El controlador DCO debe estar instalado para que OpenVPN se conecte con DCO.
+
+¿Desea instalarlo ahora?</value>
+  </data>
+  <data name="DcoNotInstalledTitle" xml:space="preserve">
+    <value>El controlador DCO no está instalado</value>
+  </data>
+  <data name="DcoInstaller" xml:space="preserve">
+    <value>Instalador del controlador DCO</value>
+  </data>
+  <data name="DcoDriverSuccess" xml:space="preserve">
+    <value>El controlador DCO se instaló correctamente.</value>
+  </data>
+  <data name="DcoDriverRebootRequired" xml:space="preserve">
+    <value>Se requiere reiniciar para finalizar la instalación del controlador DCO.</value>
+  </data>
+  <data name="DcoDriverFail" xml:space="preserve">
+    <value>No se pudo instalar el controlador DCO.</value>
+  </data>
 </root>

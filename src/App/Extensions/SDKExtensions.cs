@@ -20,6 +20,24 @@ namespace WLVPN.Extensions
         private static IDialogManager _dialog = AppBootstrapper.ContainerInstance.GetInstance<IDialogManager>();
         private const string BestAvailable = "bestavailable";
 
+        /// <summary>
+        /// Gets a value indicating whether this Windows version supports OpenVPN Data Channel Offload (DCO). Evaluated once.
+        /// </summary>
+        public static bool IsDcoSupported { get; } = CheckDcoSupport();
+
+        // PQC and DCO apply only when their protocol is selected, as in the UI. In Automatic a failed PQC key exchange
+        // would fall back to IKEv2 or OpenVPN without PQC, even with "Disconnect if PQC fails" on.
+        private static bool UsePqc => Properties.Settings.Default.UsePQC
+            && Properties.Settings.Default.ConnectionProtocol == NetworkConnectionType.WireGuard;
+
+        // DCO is also skipped with Scramble (the builder throws if both are on) and with double hop (the SDK throws for a
+        // single OpenVPN configuration), so those connections run as standard OpenVPN instead of failing.
+        private static bool UseDco => IsDcoSupported
+            && Properties.Settings.Default.ConnectionProtocol == NetworkConnectionType.OpenVPN
+            && Properties.Settings.Default.OpenVpnDCO
+            && !Properties.Settings.Default.Scramble
+            && !Properties.Settings.Default.IsDoubleHopEnabled;
+
         public static CancellationTokenSource GetCancellationTokenSource(this ISDK sdk)
         {
             return TokenSource;
@@ -110,13 +128,14 @@ namespace WLVPN.Extensions
                 // Lets stick with the next protocols order for now: WG, OpenVPN, IKEv2.                
                 configurations.Add(new WireGuardConnectionConfigurationBuilder()
                .SetBlockUntunneledTraffic(!Properties.Settings.Default.AllowLanInterfaces)
+               .EnablePqc(UsePqc)
                .SetDoubleHopSettings(Properties.Settings.Default.IsDoubleHopEnabled, Properties.Settings.Default.EntryLocation, Properties.Settings.Default.SelectedDestination)
                .Build());
                 configurations.Add(new RasConnectionConfigurationBuilder().SetConnectionType(NetworkConnectionType.IKEv2).Build());
                 configurations.Add(
                     new OpenVpnConnectionConfigurationBuilder()
-                        .SetCipher(Properties.Settings.Default.Scramble ? OpenVpnCipherType.AES_128_CBC : OpenVpnCipherType.AES_256_CBC)
                         .SetScramble(Properties.Settings.Default.Scramble)
+                        .SetDco(UseDco)
                         .SetNetworkProtocol(Properties.Settings.Default.OpenVpnProtocol)
                         .SetDoubleHopSettings(Properties.Settings.Default.IsDoubleHopEnabled, Properties.Settings.Default.EntryLocation, Properties.Settings.Default.SelectedDestination)
                         .Build());
@@ -151,6 +170,21 @@ namespace WLVPN.Extensions
             catch (OperationCanceledException)
             {
                 // Do nothing. Finally block will handle it.
+            }
+            catch (TapAdapterException e) when (e.Type == ErrorType.DcoDriverError)
+            {
+                // Same gate as the generic handler below: auto-reconnect retries must not re-open this prompt every time.
+                if (reconnect == false || lastAttempt == true)
+                {
+                    _dialog.ShowMessageBox(Strings.DcoNotInstalledText, Strings.DcoNotInstalledTitle,
+                        MessageBoxOptions.YesNo, async box =>
+                        {
+                            if (box.WasSelected(MessageBoxOptions.Yes))
+                            {
+                                await sdk.DcoInstallOrRepair();
+                            }
+                        });
+                }
             }
             catch (TapAdapterException)
             {
@@ -200,6 +234,52 @@ namespace WLVPN.Extensions
                     Properties.Settings.Default.LastSelectedServer = server.ToString();
                     Properties.Settings.Default.Save();
                 }
+            }
+        }
+
+        private static bool CheckDcoSupport()
+        {
+            try
+            {
+                return VpnSDK.Private.OpenVpn.Driver.DcoSupport.IsSupported().Item1;
+            }
+            catch (Exception e)
+            {
+                // Fail closed: hide DCO rather than break the whole class on a failed OS probe.
+                Log.Warning(e, "Could not determine OpenVPN DCO support.");
+                return false;
+            }
+        }
+
+        public static async Task DcoInstallOrRepair(this ISDK sdk)
+        {
+            try
+            {
+                Log.Information("Installing OpenVPN DCO driver.");
+                DriverInstallResult result = await sdk.InstallDcoDriver();
+
+                switch (result)
+                {
+                    case DriverInstallResult.Success:
+                        Log.Information("DCO driver installed.");
+                        _dialog.ShowMessageBox(Strings.DcoDriverSuccess, Strings.DcoInstaller);
+                        break;
+
+                    case DriverInstallResult.RebootRequired:
+                        Log.Warning("DCO driver installed but requires reboot.");
+                        _dialog.ShowMessageBox(Strings.DcoDriverRebootRequired, Strings.DcoInstaller);
+                        break;
+
+                    case DriverInstallResult.Failed:
+                        Log.Error("DCO driver failed to install.");
+                        _dialog.ShowMessageBox(Strings.DcoDriverFail, Strings.DcoInstaller);
+                        break;
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Error(e, "DCO install had an unknown error.");
+                _dialog.ShowMessageBox($"{Strings.DcoDriverFail}\r\n{e.Message}", Strings.DcoInstaller);
             }
         }
 

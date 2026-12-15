@@ -392,5 +392,41 @@ namespace WLVPN.Properties {
                 this["AutoConnectOnUntrusted"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool UsePQC {
+            get {
+                return ((bool)(this["UsePQC"]));
+            }
+            set {
+                this["UsePQC"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool DisconnectOnPqcFailure {
+            get {
+                return ((bool)(this["DisconnectOnPqcFailure"]));
+            }
+            set {
+                this["DisconnectOnPqcFailure"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool OpenVpnDCO {
+            get {
+                return ((bool)(this["OpenVpnDCO"]));
+            }
+            set {
+                this["OpenVpnDCO"] = value;
+            }
+        }
     }
 }

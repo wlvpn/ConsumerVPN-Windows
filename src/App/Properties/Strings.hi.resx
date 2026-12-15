@@ -763,4 +763,66 @@ The new version is {1} (You currently have version {2})</comment>
   <data name="ExpandCollapse" xml:space="preserve">
     <value>विस्तृत करें या संकुचित करें</value>
   </data>
+  <data name="UsePqc" xml:space="preserve">
+    <value>पोस्ट-क्वांटम क्रिप्टोग्राफी (PQC) का उपयोग करें</value>
+    <comment>Use Post-Quantum Cryptography (PQC)</comment>
+  </data>
+  <data name="UsePqcDescription" xml:space="preserve">
+    <value>WireGuard के ऊपर ML-KEM-1024 क्वांटम-सुरक्षित कुंजी विनिमय लागू करता है।</value>
+    <comment>Applies ML-KEM-1024 quantum-safe key exchange on top of WireGuard.</comment>
+  </data>
+  <data name="DisconnectOnPqcFailure" xml:space="preserve">
+    <value>PQC कुंजी विनिमय विफल होने पर डिस्कनेक्ट करें</value>
+    <comment>Disconnect if PQC key exchange fails</comment>
+  </data>
+  <data name="DisconnectOnPqcFailureDescription" xml:space="preserve">
+    <value>यदि WireGuard टनल कनेक्ट होने के बाद PQC कुंजी विनिमय विफल हो जाता है, तो कनेक्शन को PQC के बिना चालू रखने के बजाय बंद कर दिया जाता है।</value>
+    <comment>If the PQC key exchange fails after the WireGuard tunnel is otherwise connected, tear the connection down instead of leaving it up without PQC.</comment>
+  </data>
+  <data name="PqcFailedTitle" xml:space="preserve">
+    <value>पोस्ट-क्वांटम सुरक्षा उपलब्ध नहीं है</value>
+    <comment>Post-Quantum Protection Unavailable</comment>
+  </data>
+  <data name="PqcFailedText" xml:space="preserve">
+    <value>पोस्ट-क्वांटम कुंजी विनिमय विफल रहा, इसलिए यह कनेक्शन पोस्ट-क्वांटम क्रिप्टोग्राफी से सुरक्षित नहीं है। पुनः प्रयास करने के लिए डिस्कनेक्ट करके फिर से कनेक्ट करें।</value>
+    <comment>The post-quantum key exchange failed, so this connection is not protected by post-quantum cryptography. Disconnect and connect again to retry.</comment>
+  </data>
+  <data name="Dco" xml:space="preserve">
+    <value>DCO</value>
+    <comment>DCO</comment>
+  </data>
+  <data name="DcoDescription" xml:space="preserve">
+    <value>तेज़ गति और कम CPU उपयोग के लिए DCO सक्षम करें, स्ट्रीमिंग या गेमिंग जैसी गतिविधियों के लिए आदर्श।</value>
+    <comment>Enable DCO for faster speeds and lower CPU usage, ideal for activities like streaming or gaming.</comment>
+  </data>
+  <data name="DcoNotInstalledText" xml:space="preserve">
+    <value>इस कंप्यूटर पर DCO ड्राइवर स्थापित नहीं है।
+DCO के साथ OpenVPN कनेक्ट करने के लिए DCO ड्राइवर स्थापित होना आवश्यक है।
+
+क्या आप इसे अभी स्थापित करना चाहेंगे?</value>
+    <comment>The DCO driver has not been installed on this computer.
+The DCO driver must be installed for OpenVPN to connect with DCO.
+
+Would you like to install it now?</comment>
+  </data>
+  <data name="DcoNotInstalledTitle" xml:space="preserve">
+    <value>DCO ड्राइवर स्थापित नहीं है</value>
+    <comment>DCO Driver is Not Installed</comment>
+  </data>
+  <data name="DcoInstaller" xml:space="preserve">
+    <value>DCO ड्राइवर इंस्टॉलर</value>
+    <comment>DCO Driver Installer</comment>
+  </data>
+  <data name="DcoDriverSuccess" xml:space="preserve">
+    <value>DCO ड्राइवर सफलतापूर्वक स्थापित किया गया।</value>
+    <comment>DCO driver was successfully installed.</comment>
+  </data>
+  <data name="DcoDriverRebootRequired" xml:space="preserve">
+    <value>DCO ड्राइवर स्थापना पूरी करने के लिए रीबूट आवश्यक है।</value>
+    <comment>A reboot is required to finish DCO driver installation.</comment>
+  </data>
+  <data name="DcoDriverFail" xml:space="preserve">
+    <value>DCO ड्राइवर स्थापित करने में विफल।</value>
+    <comment>Failed to install DCO driver.</comment>
+  </data>
 </root>
